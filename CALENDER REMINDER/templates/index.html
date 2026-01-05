@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Web App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <a href="/?year={{ current_year if current_month > 1 else current_year - 1 }}&month={{ current_month - 1 if current_month > 1 else 12 }}" class="nav-arrow">&lt;</a>
+                <h1>{{ month_name }} {{ current_year }}</h1>
+                <a href="/?year={{ current_year if current_month < 12 else current_year + 1 }}&month={{ current_month + 1 if current_month < 12 else 1 }}" class="nav-arrow">&gt;</a>
+            </div>
+            <div class="calendar-grid">
+                <div class="day-name">Sun</div>
+                <div class="day-name">Mon</div>
+                <div class="day-name">Tue</div>
+                <div class="day-name">Wed</div>
+                <div class="day-name">Thu</div>
+                <div class="day-name">Fri</div>
+                <div class="day-name">Sat</div>
+                {% for week in calendar_data %}
+                    {% for day_data in week %}
+                        {% if day_data %}
+                            <div class="day-cell 
+                                {% if day_data.is_today %}today{% endif %}
+                                {% if day_data.has_reminder %}has-reminder{% endif %}"
+                                data-date="{{ current_year }}-{{ '%02d'|format(current_month) }}-{{ '%02d'|format(day_data.day) }}">
+                                {{ day_data.day }}
+                            </div>
+                        {% else %}
+                            <div class="day-cell empty"></div>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="reminders-panel">
+            <h2>Reminders</h2>
+            <h3 id="selected-date-display">Select a date</h3>
+            <div id="reminder-list">
+                </div>
+            <div id="add-reminder-form" class="hidden">
+                <input type="text" id="reminder-input" placeholder="New reminder...">
+                <button id="add-reminder-btn">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

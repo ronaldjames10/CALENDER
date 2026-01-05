@@ -1,0 +1,202 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --font-color: #343a40;
+    --border-color: #dee2e6;
+    --today-color: #28a745;
+    --reminder-color: #ffc107;
+    --selected-color: #17a2b8;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background-color);
+    color: var(--font-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.calendar-container {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 25px;
+    flex: 2;
+    min-width: 450px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    color: var(--primary-color);
+}
+
+.nav-arrow {
+    text-decoration: none;
+    font-size: 2em;
+    color: var(--secondary-color);
+    padding: 0 15px;
+    border-radius: 50%;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-arrow:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day-name {
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 0;
+    color: var(--secondary-color);
+}
+
+.day-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+}
+
+.day-cell:not(.empty):hover {
+    background-color: #e9ecef;
+}
+
+.day-cell.today {
+    background-color: var(--today-color);
+    color: var(--white);
+    font-weight: 700;
+}
+
+.day-cell.selected {
+    background-color: var(--selected-color);
+    color: var(--white);
+    box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.5);
+}
+
+.day-cell.has-reminder::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: var(--reminder-color);
+    border-radius: 50%;
+}
+.day-cell.today.has-reminder::after {
+    background-color: var(--white);
+}
+
+.day-cell.empty {
+    cursor: default;
+}
+
+.reminders-panel {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 25px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.reminders-panel h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+#selected-date-display {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+#reminder-list {
+    margin-bottom: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.reminder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e9f5ff;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+#add-reminder-form {
+    display: flex;
+}
+
+#add-reminder-form.hidden {
+    display: none;
+}
+
+#reminder-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px 0 0 5px;
+}
+
+#add-reminder-btn {
+    padding: 10px 15px;
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--white);
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: background-color 0.3s;
+}
+
+#add-reminder-btn:hover {
+    background-color: #0056b3;
+}
